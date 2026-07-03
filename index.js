@@ -1,4 +1,4 @@
-import { Client, GatewayIntentBits, Collection, Partials, REST, Routes } from 'discord.js';
+import { Client, GatewayIntentBits, Collection, Partials, REST, Routes, ActivityType } from 'discord.js';
 import { readdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
@@ -56,6 +56,19 @@ try {
 } catch (err) {
   console.error('Gagal mendaftarkan slash commands:', err);
 }
+
+client.once('ready', () => {
+  client.user.setPresence({
+    activities: [
+      {
+        name: settings.activity.name,
+        type: ActivityType[settings.activity.type],
+      },
+    ],
+    status: settings.activity.status,
+  });
+  console.log(`Bot online sebagai ${client.user.tag}`);
+});
 
 client.on('interactionCreate', async (interaction) => {
   if (interaction.isChatInputCommand()) {
