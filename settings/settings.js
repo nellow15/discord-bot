@@ -22,7 +22,7 @@ const settings = {
   activity: {
     name: "nama activity",
     type: "Playing", // Playing, Watching, Listening, Competing, Streaming
-    status: "online",
+    status: "online", // online, idle, dnd, invisible
   },
 };
 export default settings;
